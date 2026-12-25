@@ -1,5 +1,1 @@
-# app-ads.txt for Automizer Games (Google AdMob)
-# Once you create your AdMob account app & get your Publisher ID (pub-XXXXXXXXXXXXXXXX),
-# delete the leading "# " on the line below and replace XXXXXXXXXXXXXXXX with your real digits:
-#
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-9113262078300932, DIRECT, f08c47fec0942fa0
