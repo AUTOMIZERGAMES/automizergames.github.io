@@ -24,6 +24,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -36,7 +37,6 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  caret-color: var(--accent);
 }
 
 ::selection {
@@ -73,13 +73,16 @@ body {
 
 /* Header */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
 .header-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 16px 24px;
+  padding: 10px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -89,6 +92,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   text-decoration: none;
   color: var(--ink);
   font-family: var(--font-serif);
@@ -115,11 +119,14 @@ body {
   gap: 20px;
 }
 .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ink-2);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
-  padding: 6px 0;
+  padding: 0;
   border-bottom: 1.5px solid transparent;
   transition: color 140ms var(--ease), border-color 140ms var(--ease);
 }
@@ -145,7 +152,9 @@ body {
 /* Sticky Table of Contents */
 .toc {
   position: sticky;
-  top: 24px;
+  top: 88px;
+  max-height: calc(100dvh - 108px);
+  overflow-y: auto;
   padding-right: 16px;
   border-right: 1px solid var(--line);
 }
@@ -246,7 +255,7 @@ h1 {
 }
 
 section {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 84px;
   margin-bottom: 40px;
 }
 
@@ -440,6 +449,8 @@ td strong { color: var(--ink); font-weight: 600; }
   }
   .toc {
     position: static;
+    max-height: none;
+    overflow-y: visible;
     border-right: 0;
     border-bottom: 1px solid var(--line);
     padding: 0 0 14px;
@@ -477,9 +488,9 @@ td strong { color: var(--ink); font-weight: 600; }
 }
 
 @media (max-width: 520px) {
-  .header-inner { padding: 12px 16px; }
+  .header-inner { padding: 8px 16px; }
   .site-nav { gap: 14px; }
-  .toc ol { grid-template-columns: 1fr; }
+  .toc-box > ol { grid-template-columns: 1fr; }
   .btn { width: 100%; }
 }
 
